@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Lead Management System</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    header {
+      background: #2563a5;
+      color: white;
+      text-align: center;
+      padding: 22px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 7px;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    nav {
+      background: #183f68;
+      text-align: center;
+      padding: 13px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: #2563a5;
+    }
+
+    main {
+      width: 92%;
+      max-width: 1100px;
+      margin: 25px auto;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 22px;
+      border: 1px solid #d5dce4;
+      border-radius: 4px;
+    }
+
+    h2 {
+      color: #2563a5;
+      font-size: 22px;
+      margin: 0 0 16px;
+      border-bottom: 2px solid #dbeafb;
+      padding-bottom: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat {
+      background: #eaf3fc;
+      border: 1px solid #bdd7ee;
+      padding: 16px 8px;
+      border-radius: 3px;
+    }
+
+    .stat h3 {
+      margin: 0 0 8px;
+      color: #1d5f9f;
+      font-size: 26px;
+    }
+
+    .stat p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: #2563a5;
+      color: white;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 11px;
+      border: 1px solid #ccd6df;
+    }
+
+    tr:nth-child(even) {
+      background: #f7fafc;
+    }
+
+    .status {
+      padding: 5px 9px;
+      color: white;
+      border-radius: 3px;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .new {
+      background: #5f78b5;
+    }
+
+    .contacted {
+      background: #dc922e;
+    }
+
+    .qualified {
+      background: #31916b;
+    }
+
+    .proposal {
+      background: #8763a8;
+    }
+
+    .high {
+      color: #d53f35;
+      font-weight: bold;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      display: block;
+    }
+
+    input,
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #b9c5d0;
+      border-radius: 3px;
+      font: 14px Arial;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 11px 20px;
+      background: #2563a5;
+      color: white;
+      border: 0;
+      border-radius: 3px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #184b7d;
+    }
+
+    #message {
+      color: #248052;
+      font-weight: bold;
+      margin-left: 12px;
+    }
+
+    footer {
+      background: #183f68;
+      color: white;
+      text-align: center;
+      padding: 17px;
+      font-size: 13px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 700px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 8px 5px;
+      }
+
+      nav a {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Property Lead Management System</h1>
+    <p>Manage buyer and seller enquiries in one simple place</p>
+  </header>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#leads">Leads</a>
+    <a href="#followups">Follow-ups</a>
+    <a href="#add-lead">Add Lead</a>
+  </nav>
+
+  <main>
+    <section id="dashboard">
+      <h2>Lead Dashboard</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>12</h3>
+          <p>Total Leads</p>
+        </div>
+
+        <div class="stat">
+          <h3>5</h3>
+          <p>New Leads</p>
+        </div>
+
+        <div class="stat">
+          <h3>4</h3>
+          <p>Follow-ups Today</p>
+        </div>
+
+        <div class="stat">
+          <h3>3</h3>
+          <p>Closed Deals</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leads">
+      <h2>Lead Records</h2>
+
+      <table>
+        <tr>
+          <th>Lead Name</th>
+          <th>Type</th>
+          <th>Property Interest</th>
+          <th>Location</th>
+          <th>Stage</th>
+          <th>Priority</th>
+        </tr>
+
+        <tr>
+          <td>Aarav Sharma</td>
+          <td>Buyer</td>
+          <td>3 BHK Apartment</td>
+          <td>Koramangala</td>
+          <td><span class="status qualified">Qualified</span></td>
+          <td class="high">High</td>
+        </tr>
+
+        <tr>
+          <td>Meera Kapoor</td>
+          <td>Seller</td>
+          <td>4 BHK Villa</td>
+          <td>Whitefield</td>
+          <td><span class="status proposal">Proposal</span></td>
+          <td>Medium</td>
+        </tr>
+
+        <tr>
+          <td>Rohan Verma</td>
+          <td>Buyer</td>
+          <td>2 BHK Apartment</td>
+          <td>Indiranagar</td>
+          <td><span class="status contacted">Contacted</span></td>
+          <td class="high">High</td>
+        </tr>
+
+        <tr>
+          <td>Ananya Iyer</td>
+          <td>Buyer</td>
+          <td>Residential Plot</td>
+          <td>Sarjapur Road</td>
+          <td><span class="status new">New Lead</span></td>
+          <td>Low</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="followups">
+      <h2>Upcoming Follow-ups</h2>
+
+      <table>
+        <tr>
+          <th>Lead</th>
+          <th>Follow-up Date</th>
+          <th>Method</th>
+          <th>Notes</th>
+          <th>Agent</th>
+        </tr>
+
+        <tr>
+          <td>Aarav Sharma</td>
+          <td>26 Nov, 10:30 AM</td>
+          <td>Phone Call</td>
+          <td>Discuss apartment site visit</td>
+          <td>Mohammad</td>
+        </tr>
+
+        <tr>
+          <td>Meera Kapoor</td>
+          <td>26 Nov, 02:00 PM</td>
+          <td>Meeting</td>
+          <td>Review price proposal</td>
+          <td>Sarah</td>
+        </tr>
+
+        <tr>
+          <td>Rohan Verma</td>
+          <td>27 Nov, 11:00 AM</td>
+          <td>WhatsApp</td>
+          <td>Share property photos</td>
+          <td>Mohammad</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="add-lead">
+      <h2>Add New Lead</h2>
+
+      <form id="leadForm">
+        <div class="form-grid">
+          <label>
+            Lead Name
+            <input id="leadName" required placeholder="Enter name">
+          </label>
+
+          <label>
+            Lead Type
+            <select id="leadType">
+              <option>Buyer</option>
+              <option>Seller</option>
+            </select>
+          </label>
+
+          <label>
+            Property Interest
+            <input id="property" required placeholder="Example: 3 BHK Apartment">
+          </label>
+
+          <label>
+            Priority
+            <select id="priority">
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit">Add Lead</button>
+        <span id="message"></span>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Property Lead Management System | Student Project using HTML, CSS and JavaScript
+  </footer>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("leadName").value;
+
+      document.getElementById("message").textContent =
+        name + " has been added successfully!";
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
